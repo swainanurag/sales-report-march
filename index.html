@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Sales Activity Report</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        report: {
+                            text: '#1f2937',      /* Gray 800 */
+                            muted: '#4b5563',     /* Gray 600 */
+                            light: '#9ca3af',     /* Gray 400 */
+                            border: '#e5e7eb',    /* Gray 200 */
+                            bg: '#ffffff',
+                            altBg: '#f9fafb',     /* Gray 50 */
+                            accent: '#374151',    /* Gray 700 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #f3f4f6; /* Light gray background to make the white "paper" pop */
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .document-container {
+            background-color: #ffffff;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 3rem 4rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .document-container {
+                margin: 0;
+                padding: 1.5rem;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* Report Table Styling */
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .report-table th {
+            background-color: #f9fafb;
+            color: #374151;
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            white-space: nowrap;
+        }
+        
+        .report-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            color: #4b5563;
+            vertical-align: top;
+        }
+        
+        .report-table tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .report-table tbody tr:hover {
+            background-color: #f3f4f6;
+        }
+
+        .report-table td.strong-col {
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 280px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="document-container">
+        
+        <!-- 1. REPORT HEADER -->
+        <header class="mb-10 pb-6 border-b-2 border-gray-800">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-2">Monthly Sales Activity Report</h1>
+            <p class="text-lg text-gray-600">Summary of outreach, engagement, and pipeline activity for the last month.</p>
+            
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm bg-gray-50 p-4 rounded-md border border-gray-100">
+                <div>
+                    <span class="block text-gray-500 font-medium text-xs uppercase tracking-wider mb-1">Report Period</span>
+                    <span class="text-gray-900 font-medium">February</span>
+                </div>
+                <div>
+                    <span class="block text-gray-500 font-medium text-xs uppercase tracking-wider mb-1">Channel</span>
+                    <span class="text-gray-900 font-medium">LinkedIn/Call</span>
+                </div>
+                <div>
+                    <span class="block text-gray-500 font-medium text-xs uppercase tracking-wider mb-1">Country</span>
+                    <span class="text-gray-900 font-medium">US/UK/CA/IN</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. MAIN PERFORMANCE SUMMARY TABLE -->
+        <section class="mb-12">
+            <h2 class="text-xl font-bold text-gray-900 mb-6 border-b border-gray-200 pb-2">1. Activity Breakdown</h2>
+            
+            <div class="overflow-x-auto border border-gray-200 rounded-lg shadow-sm">
+                <table class="report-table min-w-[800px]">
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;">Activity Type</th>
+                            <th style="width: 35%;">Description</th>
+                            <th style="width: 15%;">Total Count</th>
+                            <th style="width: 28%;">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="strong-col">LinkedIn InMails</td>
+                            <td>InMail credits available during Sales Navigator trial</td>
+                            <td class="font-semibold text-gray-900">50 sent</td>
+                            <td class="text-sm">All 50 trial credits fully utilized for prospect outreach</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-col">Service Requests Sent</td>
+                            <td>Outreach requests sent through the service request system</td>
+                            <td class="font-semibold text-gray-900">Estimated ~200</td>
+                            <td class="text-sm">Approximately 7–10 requests daily including weekends. Exact system count unavailable due to access restrictions.</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-col">Cold Calls</td>
+                            <td>Direct cold outreach calls to potential clients</td>
+                            <td class="font-semibold text-gray-900">154</td>
+                            <td class="text-sm">Approximately 10 calls per day</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-col">LinkedIn Prospect Calls</td>
+                            <td>Follow-up calls with prospects connected via LinkedIn</td>
+                            <td class="font-semibold text-gray-900">Ongoing outreach</td>
+                            <td class="text-sm">Conducted regularly alongside cold calling</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-col">Google Meet Leads</td>
+                            <td>Meetings or leads generated through Google Meet discussions</td>
+                            <td class="font-semibold text-gray-900">5</td>
+                            <td class="text-sm">Qualified conversations with potential clients</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-col">Active Pipeline</td>
+                            <td>Prospects currently in early discussion stage</td>
+                            <td class="font-semibold text-gray-900">11</td>
+                            <td class="text-sm">Top-of-funnel prospects being nurtured</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-col">Proposal / Discussion Stage</td>
+                            <td>Prospects currently evaluating proposals</td>
+                            <td class="font-semibold text-gray-900">3</td>
+                            <td class="text-sm">Conversations progressing toward closing stage</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. SHORT PERFORMANCE SUMMARY -->
+        <section class="mb-12">
+            <h2 class="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">2. Executive Summary</h2>
+            <div class="prose max-w-none text-gray-700 leading-relaxed">
+                <p>
+                    Outreach activity remained consistent throughout the month across multiple channels including LinkedIn, service requests, and direct calls. LinkedIn InMail credits were fully utilized to initiate new conversations, while regular cold calling maintained engagement momentum. This combined outreach approach resulted in several qualified discussions and a healthy, active pipeline with key prospects progressing toward the proposal and final closing stages.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. OPTIONAL MINIMAL VISUALIZATION -->
+        <section class="mb-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-6 border-b border-gray-200 pb-2">3. Volume Overview</h2>
+            <div class="chart-wrapper">
+                <canvas id="minimalChart"></canvas>
+            </div>
+            <p class="text-center text-xs text-gray-500 mt-4 italic">* Chart represents numerical volume counts for primary outreach activities.</p>
+        </section>
+
+    </div>
+
+    <!-- Chart.js Initialization -->
+    <script>
+        // Minimal configuration for document style chart
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#6b7280'; // gray-500
+        
+        const ctx = document.getElementById('minimalChart').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Cold Calls', 'Service Requests (Est.)', 'InMails', 'Meet Leads'],
+                datasets: [{
+                    label: 'Activity Volume',
+                    data: [154, 200, 50, 5],
+                    backgroundColor: '#4b5563', // Solid gray for professional look
+                    hoverBackgroundColor: '#1f2937',
+                    borderRadius: 2,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false // Hide legend to keep it minimal
+                    },
+                    tooltip: {
+                        backgroundColor: '#1f2937',
+                        padding: 10,
+                        titleFont: { size: 13, weight: 'normal' },
+                        bodyFont: { size: 14, weight: 'bold' },
+                        displayColors: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#f3f4f6', // Very light grid line
+                            drawBorder: false
+                        },
+                        ticks: {
+                            padding: 10
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false, // Remove vertical grid lines
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: {
+                                weight: '500'
+                            },
+                            padding: 10
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
